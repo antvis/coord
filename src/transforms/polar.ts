@@ -21,6 +21,8 @@ export const polar: CreateTransformer = (params, x, y, width, height) => {
   const angle = new Linear({
     range: [startAngle, endAngle],
   });
+  const minAngle = Math.min(startAngle, endAngle);
+  const maxAngle = Math.max(startAngle, endAngle);
   const aspect = height / width;
   const sx = aspect > 1 ? 1 : aspect;
   const sy = aspect > 1 ? 1 / aspect : 1;
@@ -45,7 +47,7 @@ export const polar: CreateTransformer = (params, x, y, width, height) => {
       const y = ((dy - 0.5) * 2) / sy;
       const r = Math.sqrt(x ** 2 + y ** 2);
       const t = Math.atan2(y, x);
-      const theta = adjustAngle(t, startAngle, endAngle);
+      const theta = adjustAngle(t, minAngle, maxAngle);
       const v1 = angle.invert(theta);
       const v2 = radius.invert(r);
       return [v1, v2];

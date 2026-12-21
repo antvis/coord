@@ -66,6 +66,16 @@ describe('Polar', () => {
     expect(coord2.invert(to)[1]).toBeCloseTo(from[1]);
   });
 
+  test('polar() inverts descending angle ranges across the atan2 boundary', () => {
+    const coord = new Coordinate().transform('polar', (Math.PI * 3) / 2, Math.PI / 2, 0, 1);
+
+    for (const angle of [0.25, 0.75]) {
+      const [v1, v2] = coord.invert(coord.map([angle, 0.5]));
+      expect(v1).toBeCloseTo(angle);
+      expect(v2).toBeCloseTo(0.5);
+    }
+  });
+
   test('polar() can draw doughnut chart', () => {
     const coord = new Coordinate({
       width: 200,
